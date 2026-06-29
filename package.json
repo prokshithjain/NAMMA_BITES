@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "duck-poacher": "^0.7.1",
+    "g-i-s": "^2.1.7"
+  }
+}

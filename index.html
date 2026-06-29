@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NAMMA BITES — Karnataka's premium food delivery. Order from the best-rated restaurants across Bangalore, Mysore, Mandya, Mangalore & more."
+    />
+    <title>NAMMA BITES — Karnataka's Finest Food Delivery</title>
+    <link rel="stylesheet" href="index.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>"
+    />
+  </head>
+  <body>
+    <!-- ═══ NAVIGATION ═══ -->
+    <nav class="nav" id="navbar">
+      <a href="#" class="nav__logo">NAMMA BITES</a>
+      <ul class="nav__links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#restaurants">Restaurants</a></li>
+        <li><a href="#dishes">Menu</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+      <div class="nav__right">
+        <div class="nav__city-selector" id="city-selector">
+          <button class="nav__city-btn" id="city-btn" aria-label="Select city">
+            <span class="nav__city-icon">📍</span>
+            <span class="nav__city-name" id="city-name">Bangalore</span>
+            <span class="nav__city-arrow">▾</span>
+          </button>
+          <div class="nav__city-dropdown" id="city-dropdown">
+            <div class="nav__city-dropdown-header">SELECT YOUR DISTRICT</div>
+            <button class="nav__city-option active" data-city="Bangalore">
+              <span class="nav__city-dot"></span> Bangalore (Bengaluru)
+            </button>
+            <button class="nav__city-option" data-city="Mysore">
+              <span class="nav__city-dot"></span> Mysore (Mysuru)
+            </button>
+            <button class="nav__city-option" data-city="Mangalore">
+              <span class="nav__city-dot"></span> Mangalore (Mangaluru)
+            </button>
+            <button class="nav__city-option" data-city="Hubli">
+              <span class="nav__city-dot"></span> Hubli-Dharwad
+            </button>
+            <button class="nav__city-option" data-city="Mandya">
+              <span class="nav__city-dot"></span> Mandya
+            </button>
+            <button class="nav__city-option" data-city="Belgaum">
+              <span class="nav__city-dot"></span> Belgaum
+            </button>
+          </div>
+        </div>
+        <button class="nav__search-btn" id="search-toggle" aria-label="Search">
+          🔍
+        </button>
+        <button class="nav__cart" id="nav-cart" aria-label="Cart">
+          🛒<span class="nav__cart-badge" id="cart-count">0</span>
+        </button>
+        <a href="#restaurants" class="btn btn--primary btn--sm nav__cta"
+          >ORDER NOW <span class="btn__arrow">›</span></a
+        >
+        <button class="nav__hamburger" id="nav-hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="nav__mobile-menu">
+        <a href="#hero">Home</a>
+        <a href="#restaurants">Restaurants</a>
+        <a href="#dishes">Menu</a>
+        <a href="#offers">Offers</a>
+        <a href="#footer">Contact</a>
+      </div>
+    </nav>
+
+    <!-- ═══ CART SIDEBAR ═══ -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+      <div class="cart-sidebar__header">
+        <h3 class="cart-sidebar__title">YOUR CART</h3>
+        <button
+          class="cart-sidebar__close"
+          id="cart-close"
+          aria-label="Close cart"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="cart-sidebar__items" id="cart-items"></div>
+      <div class="cart-sidebar__empty" id="cart-empty">
+        <span class="cart-sidebar__empty-icon">🛒</span>
+        <p>Your cart is empty</p>
+        <p class="cart-sidebar__empty-hint">
+          Add items from your favorite restaurants!
+        </p>
+      </div>
+      <div class="cart-sidebar__footer" id="cart-footer" style="display: none">
+        <div class="cart-sidebar__summary">
+          <div class="cart-sidebar__row">
+            <span>Subtotal</span><span id="cart-subtotal">₹0</span>
+          </div>
+          <div class="cart-sidebar__row">
+            <span>Delivery Fee</span><span id="cart-delivery">₹40</span>
+          </div>
+          <div class="cart-sidebar__row cart-sidebar__row--total">
+            <span>Total</span><span id="cart-total">₹0</span>
+          </div>
+        </div>
+        <button
+          class="btn btn--primary cart-sidebar__checkout"
+          id="cart-checkout"
+        >
+          SUBMIT ORDER <span class="btn__arrow">›</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ═══ SEARCH OVERLAY ═══ -->
+    <div class="search-overlay">
+      <button class="search__close" id="search-close" aria-label="Close search">
+        ✕
+      </button>
+      <div class="search__container">
+        <input
+          type="text"
+          class="search__input"
+          id="search-input"
+          placeholder="SEARCH..."
+        />
+        <div class="search__results" id="search-results"></div>
+      </div>
+    </div>
+
+    <!-- ═══ FLOATING SUBMIT ORDER BUTTON ═══ -->
+    <button class="floating-submit" id="floating-submit" style="display: none">
+      <span class="floating-submit__icon">🛒</span>
+      <span class="floating-submit__text">SUBMIT ORDER</span>
+      <span class="floating-submit__count" id="floating-count"
+        >0 items · ₹0</span
+      >
+    </button>
+
+    <!-- ═══ REDESIGNED HERO SECTION ═══ -->
+    <section class="hero" id="hero">
+      <div class="hero__content">
+        <p class="hero__eyebrow animate-on-scroll">◂ KARNATAKA'S FINEST ▸</p>
+        <h1 class="hero__title animate-on-scroll delay-1">
+          FEAST<br /><span>FROM THE BEST</span>
+        </h1>
+        <p class="hero__subtitle animate-on-scroll delay-2">
+          No compromises. Just the most legendary flavors across Karnataka
+          delivered straight to your door. From iconic dosas to premium fine
+          dining.
+        </p>
+        <div class="hero__ctas animate-on-scroll delay-3">
+          <a href="#restaurants" class="btn btn--primary"
+            >ORDER NOW <span class="btn__arrow">›</span></a
+          >
+          <a
+            href="#dishes"
+            class="btn btn--ghost"
+            style="border-color: #fff; color: #fff"
+            >EXPLORE MENU <span class="btn__arrow">›</span></a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CATEGORY FILTERS ═══ -->
+    <section class="filters" id="filters">
+      <h2 class="filters__title animate-on-scroll">PICK YOUR CRAVING</h2>
+      <div class="diet-toggle animate-on-scroll delay-1">
+        <button class="diet-btn active" data-diet="all">
+          <span class="diet-btn__icon">🍽️</span> ALL
+        </button>
+        <button class="diet-btn diet-btn--veg" data-diet="veg">
+          <span class="diet-dot diet-dot--veg"></span> VEG
+        </button>
+        <button class="diet-btn diet-btn--nonveg" data-diet="non-veg">
+          <span class="diet-dot diet-dot--nonveg"></span> NON-VEG
+        </button>
+        <button class="diet-btn diet-btn--jain" data-diet="jain">
+          <span class="diet-dot diet-dot--jain"></span> JAIN
+        </button>
+      </div>
+      <div class="filters__pills animate-on-scroll delay-2">
+        <button class="filter-pill active" data-category="all">All</button>
+        <button class="filter-pill" data-category="south-indian">
+          South Indian
+        </button>
+        <button class="filter-pill" data-category="north-indian">
+          North Indian
+        </button>
+        <button class="filter-pill" data-category="biryani">Biryani</button>
+        <button class="filter-pill" data-category="continental">
+          Continental
+        </button>
+        <button class="filter-pill" data-category="desserts">Desserts</button>
+        <button class="filter-pill" data-category="fine-dining">
+          Fine Dining
+        </button>
+        <button class="filter-pill" data-category="brewpub">Brewpub</button>
+      </div>
+    </section>
+
+    <!-- ═══ RESTAURANTS GRID (MASSIVE DATA SET) ═══ -->
+    <section class="restaurants" id="restaurants">
+      <div class="restaurants__header">
+        <p class="restaurants__eyebrow animate-on-scroll">
+          ◂ HANDPICKED FOR YOU ▸
+        </p>
+        <h2 class="restaurants__title animate-on-scroll delay-1">
+          THE LEGENDS OF <span id="city-title">BANGALORE</span>
+        </h2>
+      </div>
+      <div class="restaurants__grid" id="restaurants-grid">
+        <!-- Dynamic Javascript rendering happens here -->
+      </div>
+    </section>
+
+    <!-- ═══ POPULAR DISHES — SEGREGATED BY CATEGORY ═══ -->
+    <section class="dishes" id="dishes">
+      <div class="dishes__header">
+        <p class="dishes__eyebrow animate-on-scroll">◂ KARNATAKA FAVORITES ▸</p>
+        <h2 class="dishes__title animate-on-scroll delay-1">
+          MUST TRY (DISHES)
+        </h2>
+      </div>
+
+      <!-- JAIN FOOD SECTION -->
+      <div class="dishes__category animate-on-scroll">
+        <h3 class="dishes__category-title">
+          <span class="dishes__category-icon">🟢</span> PURE JAIN DELIGHTS
+        </h3>
+        <div class="dishes__scroll" id="jain-scroll"></div>
+      </div>
+
+      <!-- South Indian Section -->
+      <div class="dishes__category animate-on-scroll">
+        <h3 class="dishes__category-title">
+          <span class="dishes__category-icon">🥘</span> SOUTH INDIAN
+        </h3>
+        <div class="dishes__scroll" id="south-indian-scroll"></div>
+      </div>
+
+      <!-- North Indian / Biryani Section -->
+      <div class="dishes__category animate-on-scroll">
+        <h3 class="dishes__category-title">
+          <span class="dishes__category-icon">🍗</span> NORTH INDIAN & BIRYANI
+        </h3>
+        <div class="dishes__scroll" id="north-indian-scroll"></div>
+      </div>
+
+      <!-- Continental Section -->
+      <div class="dishes__category animate-on-scroll">
+        <h3 class="dishes__category-title">
+          <span class="dishes__category-icon">🍕</span> CONTINENTAL & BREWPUB
+        </h3>
+        <div class="dishes__scroll" id="continental-scroll"></div>
+      </div>
+
+      <!-- Desserts Section -->
+      <div class="dishes__category animate-on-scroll">
+        <h3 class="dishes__category-title">
+          <span class="dishes__category-icon">🍮</span> DESSERTS & SWEETS
+        </h3>
+        <div class="dishes__scroll" id="desserts-scroll"></div>
+      </div>
+    </section>
+
+    <!-- ═══ HOW IT WORKS ═══ -->
+    <section class="how-it-works" id="how-it-works">
+      <h2 class="how-it-works__title animate-on-scroll">HOW IT WORKS</h2>
+      <div class="how-it-works__steps">
+        <div class="step animate-on-scroll delay-1">
+          <span class="step__icon">🔍</span>
+          <div class="step__number">01</div>
+          <h3 class="step__title">PICK</h3>
+          <p class="step__desc">
+            Browse Karnataka's finest restaurants and discover legendary dishes.
+          </p>
+        </div>
+        <div class="step animate-on-scroll delay-2">
+          <span class="step__icon">🛒</span>
+          <div class="step__number">02</div>
+          <h3 class="step__title">ORDER</h3>
+          <p class="step__desc">
+            Add favorites to cart. Customize and checkout in seconds.
+          </p>
+        </div>
+        <div class="step animate-on-scroll delay-3">
+          <span class="step__icon">🔥</span>
+          <div class="step__number">03</div>
+          <h3 class="step__title">DEVOUR</h3>
+          <p class="step__desc">
+            Piping hot food delivered from kitchen straight to your doorstep.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ OFFERS BANNER ═══ -->
+    <section class="offers" id="offers">
+      <div class="offers__content animate-on-scroll">
+        <p class="offers__eyebrow">◂ LIMITED TIME OFFER ▸</p>
+        <h2 class="offers__title">FLAT 30% OFF</h2>
+        <p class="offers__subtitle">
+          On your first order! Use code <strong>NAMMA30</strong> at checkout.
+          Valid across all Karnataka districts.
+        </p>
+        <a href="#restaurants" class="btn btn--inverted"
+          >CLAIM NOW <span class="btn__arrow">›</span></a
+        >
+      </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="footer" id="footer">
+      <div class="footer__inner">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a href="#" class="footer__logo">NAMMA BITES</a>
+            <p class="footer__tagline">
+              Delivering legendary flavors from the most iconic restaurants
+              across Karnataka. From Bangalore to Mysore to Mangalore — all at
+              your doorstep.
+            </p>
+          </div>
+          <div class="footer__col">
+            <h4 class="footer__heading">EXPLORE</h4>
+            <ul class="footer__links">
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#restaurants">Restaurants</a></li>
+              <li><a href="#dishes">Menu</a></li>
+              <li><a href="#offers">Offers</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h4 class="footer__heading">DISTRICTS</h4>
+            <ul class="footer__links">
+              <li><a href="#">Bangalore</a></li>
+              <li><a href="#">Mysore</a></li>
+              <li><a href="#">Mangalore</a></li>
+              <li><a href="#">Hubli-Dharwad</a></li>
+              <li><a href="#">Mandya</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h4 class="footer__heading">CONTACT</h4>
+            <ul class="footer__links">
+              <li><a href="#">support@nammabites.in</a></li>
+              <li><a href="#">+91 80 1234 5678</a></li>
+              <li><a href="#">Karnataka, India</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p class="footer__copy">© 2026 Namma Bites. All rights reserved.</p>
+          <p class="footer__made">
+            Made with <span class="heart">❤️</span> in Karnataka
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ═══ ITEM DETAIL MODAL ═══ -->
+    <div class="detail-modal-overlay" id="detail-modal-overlay">
+      <div class="detail-modal">
+        <button class="detail-modal__close" id="detail-modal-close" aria-label="Close details">✕</button>
+        <div class="detail-modal__img-container">
+          <img src="" alt="Item Image" class="detail-modal__img" id="detail-modal-img">
+        </div>
+        <div class="detail-modal__content">
+          <div class="detail-modal__header">
+            <h2 class="detail-modal__title" id="detail-modal-title">Item Name</h2>
+            <div class="detail-modal__badge" id="detail-modal-badge">VEG</div>
+          </div>
+          <p class="detail-modal__restaurant" id="detail-modal-restaurant">Restaurant Name</p>
+          <div class="detail-modal__stats">
+            <span class="detail-modal__rating" id="detail-modal-rating">⭐ 4.5</span>
+            <span class="detail-modal__price" id="detail-modal-price">₹200</span>
+          </div>
+          <p class="detail-modal__desc" id="detail-modal-desc">Delicious food item cooked to perfection using the finest ingredients and traditional recipes.</p>
+          <button class="btn btn--primary detail-modal__add" id="detail-modal-add">
+            ADD TO CART <span class="btn__arrow">›</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
